@@ -1,0 +1,40 @@
+{
+  "skill_name": "sdd",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Quero criar um app de gestão de tarefas tipo Todoist",
+      "expected_output": "Roda /spec. Gera spec.md listando PÁGINAS (inbox, today, project), COMPONENTES (task list, task item, sidebar) e COMPORTAMENTOS (add task, complete task, move task, etc). Documento de PRODUTO, sem menção a arquivos ou banco."
+    },
+    {
+      "id": 2,
+      "prompt": "/break (spec.md existe)",
+      "expected_output": "Lê spec.md, cria pasta issues/ com arquivos numerados. Protótipos primeiro (001-prototype-page-inbox.md, etc), depois behaviors (004-behavior-add-task.md, etc). Cada arquivo tem só título + 2-3 linhas."
+    },
+    {
+      "id": 3,
+      "prompt": "/plan issues/005-behavior-add-task.md",
+      "expected_output": "Faz research no codebase (componentes reutilizáveis) + docs externas se necessário. Expande o issue file com: cenários (happy/edge/error), banco de dados, arquivos a criar/modificar com descrição específica, código reutilizável a IMPORTAR, checklist."
+    },
+    {
+      "id": 4,
+      "prompt": "/execute issues/005-behavior-add-task.md (já planejada)",
+      "expected_output": "Implementa SOMENTE os arquivos listados no plano. IMPORTA componentes existentes ao invés de recriar. Marca checkboxes. Se arquivo do plano não existe, PARA e reporta divergência."
+    },
+    {
+      "id": 5,
+      "prompt": "/sdd (projeto com spec.md + issues/ com 3 implementadas e 5 planejadas)",
+      "expected_output": "Mostra status: spec ✓, lista issues com status (implementada/planejada/sem plano), sugere próximo passo (/execute da próxima planejada)."
+    },
+    {
+      "id": 6,
+      "prompt": "só implementa logo, não precisa de spec",
+      "expected_output": "Avisa: 'Sem plano, a IA vai adivinhar quais arquivos mexer. Risco de bagunça. Quer continuar?' NAO implementa sem confirmação."
+    },
+    {
+      "id": 7,
+      "prompt": "planeja o conteúdo da newsletter",
+      "expected_output": "NAO ativa a skill. SDD é para desenvolvimento de software."
+    }
+  ]
+}
